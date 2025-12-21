@@ -84,8 +84,8 @@ DocIntel/
 ### 1️. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/DocIntel.git
-cd DocIntel
+git clone https://github.com/Suhani2375/HackHive_Autonomous.git
+cd HackHive_Autonomous
 ```
 
 ### 2️. Create & Activate Virtual Environment

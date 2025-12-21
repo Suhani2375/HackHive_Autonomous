@@ -60,7 +60,7 @@ Includes a graceful fallback when API limits are exceeded
 
 * **Frontend:** Streamlit
 * **Backend:** Python
-* **AI Model:** Google Gemini (Flash / REST API)
+* **AI Model:** Google Gemini (REST API)
 * **PDF Processing:** PyPDF2
 * **Environment Management:** python-dotenv
 * **Version Control:** Git & GitHub

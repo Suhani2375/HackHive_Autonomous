@@ -108,7 +108,7 @@ GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-1.5-flash
 ```
 
-⚠️ **Do not commit `.env`**
+**Do not commit `.env`**
 
 ### 5️. Run the Application
 

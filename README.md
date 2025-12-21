@@ -110,9 +110,6 @@ GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=your_gemini_model_here
 
 ```
-
-**Create a `.env` file in the root directory and insert your own Gemini credentials**
-
 ### 5️. Run the Application
 
 ```bash

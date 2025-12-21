@@ -176,7 +176,8 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## Hackathon Value
+## Innovation & Impact
+
 
 * Demonstrates **agentic reasoning**
 * Focuses on **explainable AI**

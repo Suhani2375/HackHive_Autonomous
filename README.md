@@ -1,56 +1,56 @@
-
-
-# 📄 HackHive – Autonomous Document Analysis System
+# 📄 DocIntel – Autonomous Document Intelligence System
 
 ## 🧠 Problem Statement (PS-4)
 
-Organizations often deal with multiple documents (policies, reports, guidelines) that may overlap, differ, or even contradict each other. Manually analyzing these documents to find similarities, discrepancies, and overall alignment is time-consuming and error-prone.
+Organizations often deal with **multiple documents** such as policies, reports, guidelines, or academic material that may **overlap, differ, or contradict** one another.
+Manually analyzing these documents to extract insights, detect discrepancies, and measure alignment is **time-consuming, inconsistent, and error-prone**.
 
-**HackHive** is an autonomous, AI-powered system that analyzes multiple documents and provides:
+**DocIntel** is an autonomous, AI-powered system designed to **analyze multiple documents simultaneously** and provide:
 
-* Clear summaries
+* Clear, structured summaries
 * Cross-document comparison
-* Discrepancy detection
-* A quantitative alignment score with explanation
+* Contradiction & discrepancy detection
+* A quantitative **alignment score (0–100)** with reasoning
 
 ---
 
 ## 🚀 Solution Overview
 
-HackHive uses an **agentic multi-step reasoning pipeline** powered by Google Gemini to autonomously analyze documents.
+DocIntel uses an **agentic reasoning approach** powered by **Google Gemini (REST API)** to perform intelligent document analysis with **minimal API usage**.
 
 The system:
 
-1. Accepts **3 to 5 documents** as input
+1. Accepts **2–6 documents** (text or files)
 2. Summarizes each document independently
-3. Compares all summaries to detect similarities and differences
-4. Identifies contradictions or inconsistencies
-5. Outputs an **alignment score (0–100)** with reasoning
+3. Compares all documents for overlap, differences, and contradictions
+4. Calculates an **alignment score**
+5. Provides an explanation for transparency and trust
 
-This approach ensures **explainability, modularity, and clarity**.
+🟢 Designed for **low-quota usage** using a **single AI call** per analysis
+🟡 Includes a **graceful fallback** when API limits are exceeded
 
 ---
 
 ## 🧩 Agentic Architecture
 
-### 🧠 Agent 1 – Summarizer Agent
+### 🧠 Agent 1 – Summarization Agent
 
 * Processes each document independently
-* Produces 3–4 concise, factual bullet points
-* Avoids assumptions or external knowledge
+* Produces **3–4 concise bullet points**
+* Uses only provided document content (no hallucination)
 
 ### 🔍 Agent 2 – Comparison & Discrepancy Agent
 
-* Analyzes all summaries together
+* Analyzes all document summaries together
 * Identifies:
 
   * Common points
   * Differences
-  * Contradictions / inconsistencies
+  * Contradictions or inconsistencies
 
-### 📊 Agent 3 – Alignment Score Agent
+### 📊 Agent 3 – Alignment Scoring Agent
 
-* Converts analysis into a numeric alignment score (0–100)
+* Converts analysis into a **numeric score (0–100)**
 * Provides a short explanation justifying the score
 
 ---
@@ -59,7 +59,8 @@ This approach ensures **explainability, modularity, and clarity**.
 
 * **Frontend:** Streamlit
 * **Backend:** Python
-* **AI Model:** Google Gemini (Gemini Flash – REST API)
+* **AI Model:** Google Gemini (Flash / REST API)
+* **PDF Processing:** PyPDF2
 * **Environment Management:** python-dotenv
 * **Version Control:** Git & GitHub
 
@@ -68,7 +69,7 @@ This approach ensures **explainability, modularity, and clarity**.
 ## 📂 Project Structure
 
 ```
-HackHive_Autonomous/
+DocIntel/
 │── app.py
 │── README.md
 │── .gitignore
@@ -80,35 +81,36 @@ HackHive_Autonomous/
 
 ## ⚙️ Setup Instructions
 
-### 1️⃣ Clone the repository
+### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/Suhani2375/HackHive_Autonomous.git
-cd HackHive_Autonomous
+git clone https://github.com/<your-username>/DocIntel.git
+cd DocIntel
 ```
 
-### 2️⃣ Create a virtual environment
+### 2️⃣ Create & Activate Virtual Environment
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-### 3️⃣ Install dependencies
+### 3️⃣ Install Dependencies
 
 ```bash
-pip install streamlit requests python-dotenv
+pip install streamlit requests python-dotenv PyPDF2
 ```
 
-### 4️⃣ Create a `.env` file
+### 4️⃣ Create `.env` File
 
 ```env
 GEMINI_API_KEY=your_api_key_here
+GEMINI_MODEL=gemini-1.5-flash
 ```
 
-⚠️ **Do not commit the `.env` file**
+⚠️ **Do not commit `.env`**
 
-### 5️⃣ Run the application
+### 5️⃣ Run the Application
 
 ```bash
 streamlit run app.py
@@ -118,61 +120,80 @@ streamlit run app.py
 
 ## 🧪 How to Use
 
-1. Enter **3–5 text documents**
-2. Click **Analyze Documents**
-3. View:
+1. Select number of documents (**2–6**)
+2. Choose input method:
+
+   * **Paste Text**
+   * **Upload PDF / TXT files**
+3. Click **Analyze Documents**
+4. View:
 
    * Document summaries
-   * Comparison & discrepancy analysis
+   * Comparison & discrepancies
    * Alignment score with explanation
 
 ---
 
 ## 📊 Example Output
 
-* **Summaries:** Bullet-point highlights per document
-* **Discrepancies:** Conflicting rules, mismatched policies, inconsistencies
-* **Alignment Score:** e.g., `25/100 – Poorly aligned due to major contradictions`
+**Document Summaries**
+
+* Bullet-point highlights per document
+
+**Comparison & Discrepancies**
+
+* Common policies
+* Conflicting rules
+* Missing or inconsistent clauses
+
+**Alignment Score**
+
+```
+Alignment Score: 32/100
+Explanation: Major contradictions found across policy enforcement sections.
+```
 
 ---
 
-## 🔐 Security & Best Practices
+## 🔐 Security & Reliability
 
-* API keys managed using environment variables
-* `.env` and `venv/` excluded via `.gitignore`
-* Rate-limit handling implemented with retry & backoff
-* Designed to minimize unnecessary API calls
+* API keys handled via environment variables
+* `.env` and `venv/` excluded using `.gitignore`
+* Request timeout protection
+* **Quota-safe fallback mode**
+* Minimal API usage (single call per run)
 
 ---
 
 ## 🚧 Future Enhancements
 
-* Support for PDF and DOCX uploads
+* DOCX support
 * Semantic similarity scoring
+* Visual contradiction highlighting
 * Multilingual document analysis
-* Visual discrepancy highlighting
 * Persistent document comparison history
+* Exportable reports (PDF)
 
 ---
 
 ## 🏆 Hackathon Value
 
 * Demonstrates **agentic reasoning**
-* Emphasizes **explainable AI**
-* Solves a real-world document analysis problem
-* Scalable and extensible design
+* Focuses on **explainable AI**
+* Real-world document intelligence use-case
+* Modular, scalable architecture
+* Quota-aware engineering design
 
 ---
 
 ## 👩‍💻 Team
 
-* **Suhani** – Core development & AI integration
+* **Drashvi** – Full-stack development & AI integration
 
 ---
 
 ## 📌 Final Note
 
-HackHive is designed as a **modular autonomous system**, where each agent can be independently improved or extended, making it suitable for real-world document intelligence applications.
+DocIntel is designed as a **modular autonomous system**, where each reasoning agent can be independently improved or extended — making it suitable for **enterprise document intelligence, academic analysis, and policy auditing systems**.
 
 ---
-

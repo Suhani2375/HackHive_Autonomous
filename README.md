@@ -206,3 +206,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 DocIntel is designed as a modular autonomous system, where each reasoning agent can be independently improved or extended — making it suitable for enterprise document intelligence, academic analysis, and policy auditing systems.
 
 ---
+
+## Live Demo
+
+https://docintel-autonomous26.streamlit.app/

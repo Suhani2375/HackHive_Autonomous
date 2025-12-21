@@ -191,7 +191,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 - **Suhani-**  *Team Lead, System Architecture & Project Coordination*
 
-- **Parth-**  *AI Engineering, Agent Design & Prompt Optimization*
+- **Parth-**  *AI Engineer, Agent Design & Prompt Optimization*
 
 - **Drashvi-**  *Frontend Development & UI/UX Design*
 

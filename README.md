@@ -1,6 +1,6 @@
-# 📄 DocIntel – Autonomous Document Intelligence System
+# DocIntel – Autonomous Document Intelligence System
 
-## 🧠 Problem Statement (PS-4)
+## Problem Statement (PS-4)
 
 Organizations often deal with **multiple documents** such as policies, reports, guidelines, or academic material that may **overlap, differ, or contradict** one another.
 Manually analyzing these documents to extract insights, detect discrepancies, and measure alignment is **time-consuming, inconsistent, and error-prone**.
@@ -14,7 +14,7 @@ Manually analyzing these documents to extract insights, detect discrepancies, an
 
 ---
 
-## 🚀 Solution Overview
+## Solution Overview
 
 DocIntel uses an **agentic reasoning approach** powered by **Google Gemini (REST API)** to perform intelligent document analysis with **minimal API usage**.
 
@@ -26,20 +26,20 @@ The system:
 4. Calculates an **alignment score**
 5. Provides an explanation for transparency and trust
 
-🟢 Designed for **low-quota usage** using a **single AI call** per analysis
-🟡 Includes a **graceful fallback** when API limits are exceeded
+Designed for **low-quota usage** using a **single AI call** per analysis
+Includes a **graceful fallback** when API limits are exceeded
 
 ---
 
-## 🧩 Agentic Architecture
+## Agentic Architecture
 
-### 🧠 Agent 1 – Summarization Agent
+### Agent 1 – Summarization Agent
 
 * Processes each document independently
 * Produces **3–4 concise bullet points**
 * Uses only provided document content (no hallucination)
 
-### 🔍 Agent 2 – Comparison & Discrepancy Agent
+### Agent 2 – Comparison & Discrepancy Agent
 
 * Analyzes all document summaries together
 * Identifies:
@@ -48,14 +48,14 @@ The system:
   * Differences
   * Contradictions or inconsistencies
 
-### 📊 Agent 3 – Alignment Scoring Agent
+### Agent 3 – Alignment Scoring Agent
 
 * Converts analysis into a **numeric score (0–100)**
 * Provides a short explanation justifying the score
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 * **Frontend:** Streamlit
 * **Backend:** Python
@@ -66,7 +66,7 @@ The system:
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 DocIntel/
@@ -79,29 +79,29 @@ DocIntel/
 
 ---
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
-### 1️⃣ Clone the Repository
+### 1️. Clone the Repository
 
 ```bash
 git clone https://github.com/<your-username>/DocIntel.git
 cd DocIntel
 ```
 
-### 2️⃣ Create & Activate Virtual Environment
+### 2️. Create & Activate Virtual Environment
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-### 3️⃣ Install Dependencies
+### 3️. Install Dependencies
 
 ```bash
 pip install streamlit requests python-dotenv PyPDF2
 ```
 
-### 4️⃣ Create `.env` File
+### 4️. Create `.env` File
 
 ```env
 GEMINI_API_KEY=your_api_key_here
@@ -110,7 +110,7 @@ GEMINI_MODEL=gemini-1.5-flash
 
 ⚠️ **Do not commit `.env`**
 
-### 5️⃣ Run the Application
+### 5️. Run the Application
 
 ```bash
 streamlit run app.py
@@ -118,7 +118,7 @@ streamlit run app.py
 
 ---
 
-## 🧪 How to Use
+## How to Use
 
 1. Select number of documents (**2–6**)
 2. Choose input method:
@@ -134,7 +134,7 @@ streamlit run app.py
 
 ---
 
-## 📊 Example Output
+## Example Output
 
 **Document Summaries**
 
@@ -155,7 +155,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## 🔐 Security & Reliability
+## Security & Reliability
 
 * API keys handled via environment variables
 * `.env` and `venv/` excluded using `.gitignore`
@@ -165,7 +165,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## 🚧 Future Enhancements
+## Future Enhancements
 
 * DOCX support
 * Semantic similarity scoring
@@ -176,7 +176,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## 🏆 Hackathon Value
+## Hackathon Value
 
 * Demonstrates **agentic reasoning**
 * Focuses on **explainable AI**
@@ -186,9 +186,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## 👩‍💻 Team
-
-### 👥 Team Roles & Responsibilities
+## Team Roles & Responsibilities
 
 - **Suhani-**  *Team Lead, System Architecture & Project Coordination*
 
@@ -201,7 +199,7 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ---
 
-## 📌 Final Note
+## Final Note
 
 DocIntel is designed as a **modular autonomous system**, where each reasoning agent can be independently improved or extended — making it suitable for **enterprise document intelligence, academic analysis, and policy auditing systems**.
 

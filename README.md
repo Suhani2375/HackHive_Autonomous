@@ -103,6 +103,8 @@ pip install streamlit requests python-dotenv PyPDF2
 
 ### 4️. Create `.env` File
 
+**In`.env` file in the root directory and insert your own Gemini credentials :**
+
 ```env
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=your_gemini_model_here

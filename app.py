@@ -49,12 +49,12 @@ body {
 }
 
 .card {
-    background: #BCCCDC;
+    background: linear-gradient(135deg, #F8FAFC, #E8F1FD);
     padding: 22px;
     border-radius: 18px;
     margin-bottom: 24px;
     color: #111827;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
 }
 
 .card-title {
@@ -253,9 +253,89 @@ if st.button("Analyze Documents", use_container_width=True):
         st.markdown("## Analysis Result")
 
         if "fallback" in output.lower():
-            st.markdown(f"<div class='warning-card'>Unable to generate live AI response due to API limits. Showing fallback result.</div>", unsafe_allow_html=True)
+            st.markdown(
+                "<div class='warning-card'>Unable to generate live AI response due to API limits. Showing fallback result.</div>",
+                unsafe_allow_html=True
+            )
 
-        st.markdown(f"<div class='card'><pre>{output}</pre></div>", unsafe_allow_html=True)
+        # ============================
+        # PARSE SECTIONS
+        # ============================
+        doc_summaries = re.findall(
+            r"Document\s\d+:\n(?:- .+\n?)+", output
+        )
+
+        def extract_section(title):
+            match = re.search(fr"{title}:\n([\s\S]*?)(\n\n|$)", output)
+            if not match:
+                return []
+            return [line[2:] for line in match.group(1).splitlines() if line.startswith("- ")]
+
+        common_points = extract_section("Common Points")
+        differences = extract_section("Differences")
+        contradictions = extract_section("Contradictions")
+
+        alignment = re.search(r"Alignment Score:\s*(\d+/100)", output)
+        explanation = re.search(r"Explanation:\s*(.+)", output)
+
+        # ============================
+        # DOCUMENT SUMMARIES 
+        # ============================
+        st.markdown("### Document Summaries")
+
+        for summary in doc_summaries:
+            title = summary.splitlines()[0]
+            bullets = [line[2:] for line in summary.splitlines()[1:] if line.startswith("- ")]
+
+            bullet_html = "".join(f"<li>{b}</li>" for b in bullets)
+
+            st.markdown(
+                f"""
+                <div class="card">
+                    <div class="card-title"> {title}</div>
+                    <ul>{bullet_html}</ul>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        # ============================
+        # COMPARISON & DISCREPANCIES 
+        # ============================
+        st.markdown("### Comparison & Discrepancies")
+
+        def render_block(title, items, emoji):
+            bullets = "".join(f"<li>{i}</li>" for i in items) if items else "<li>N/A</li>"
+            st.markdown(
+                f"""
+                <div class="card">
+                    <div class="card-title">{emoji} {title}</div>
+                    <ul>{bullets}</ul>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+        render_block("Common Points", common_points, "")
+        render_block("Differences", differences, "")
+        render_block("Contradictions", contradictions, "")
+
+        # ============================
+        # ALIGNMENT SCORE 
+        # ============================
+        st.markdown("### Alignment Assessment")
+        st.markdown(
+            f"""
+            <div class="card">
+                <div class="card-title">Alignment Score</div>
+                <h2>{alignment.group(1) if alignment else "N/A"}</h2>
+                <div class="card-title">Explanation</div>
+                <p>{explanation.group(1) if explanation else ""}</p>
+            </div>
+
+            """,
+            unsafe_allow_html=True
+        )
 
         if st.button(" Analyze New Documents"):
             st.experimental_rerun()

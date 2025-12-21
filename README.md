@@ -188,7 +188,16 @@ Explanation: Major contradictions found across policy enforcement sections.
 
 ## 👩‍💻 Team
 
-* **Drashvi** – Full-stack development & AI integration
+### 👥 Team Roles & Responsibilities
+
+- **Suhani-**  *Team Lead, System Architecture & Project Coordination*
+
+- **Parth-**  *AI Engineering, Agent Design & Prompt Optimization*
+
+- **Drashvi-**  *Frontend Development & UI/UX Design*
+
+- **Kathan-**  *Backend Development, API Integration & Deployment Support*
+
 
 ---
 
